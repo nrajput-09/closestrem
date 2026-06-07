@@ -1,0 +1,421 @@
+:root {
+  /* Discord Dark Theme Color Palette */
+  --bg-primary: #313338;      /* Main Chat Area */
+  --bg-secondary: #2b2d31;    /* Channel List Panel */
+  --bg-tertiary: #1e1f22;     /* Far-left Server Sidebar */
+  --bg-floating: #111214;     /* Modals, popouts */
+  
+  --text-normal: #dbdee1;     /* Standard text */
+  --text-muted: #949ba4;      /* Muted text (timestamps, offline users) */
+  --header-primary: #f2f3f5;  /* Headings */
+  
+  --brand-color: #5865F2;     /* Discord Blurple */
+  --brand-color-hover: #4752C4;
+  --button-danger: #da373c;
+  --button-danger-hover: #a12828;
+  
+  --red-danger: #ed4245;      /* Hang up / Errors */
+  --green-success: #23a559;   /* Online Status */
+  
+  --channel-hover: rgba(78, 80, 88, 0.3);
+  --channel-selected: rgba(78, 80, 88, 0.6);
+  
+  --message-hover: rgba(2, 2, 2, 0.06);
+  --input-bg: #383a40;
+}
+
+/* Light Theme */
+[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f2f3f5;
+  --bg-tertiary: #e3e5e8;
+  --bg-floating: #ffffff;
+  
+  --text-normal: #2e3338;
+  --text-muted: #4f5660;
+  --header-primary: #060607;
+  
+  --channel-hover: #ebedef;
+  --channel-selected: #e0e1e5;
+}
+
+/* AMOLED Theme */
+[data-theme='amoled'] {
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-tertiary: #000000;
+  --bg-floating: #000000;
+  
+  --text-normal: #dcddde;
+  --text-muted: #72767d;
+  --header-primary: #ffffff;
+  
+  --channel-hover: #111111;
+  --channel-selected: #222222;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-normal);
+  height: 100vh;
+  overflow: hidden; /* Prevent scrolling on the entire page */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global Reset for Focus Outlines to be more premium */
+*:focus-visible {
+  outline: 2px solid var(--brand-color);
+  outline-offset: 1px;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+/* Authentication Pages (Login/Register) */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.auth-card {
+  background-color: var(--bg-secondary);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card h2 {
+  color: var(--header-primary);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.auth-card p {
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Discord-style Input Fields */
+.discord-input {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 3px;
+  color: var(--text-normal);
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+.discord-input:focus {
+  outline: none;
+  border-color: var(--brand-color);
+}
+
+/* Discord-style Buttons */
+.discord-button {
+  background-color: var(--brand-color);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+.discord-button:hover {
+  background-color: var(--brand-color-hover);
+}
+
+/* --- Layout Architecture --- */
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Far-left Server Sidebar */
+.server-sidebar {
+  width: 72px;
+  background-color: var(--bg-tertiary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+  gap: 8px;
+}
+
+/* Circular Server Icons */
+.server-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--bg-primary);
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-normal);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+.server-icon:hover {
+  border-radius: 16px;
+  background-color: var(--brand-color);
+  color: white;
+}
+.server-icon.active {
+  border-radius: 16px;
+  background-color: var(--brand-color);
+}
+/* Little unread indicator pill */
+.server-icon::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-normal);
+  border-radius: 0 4px 4px 0;
+  transition: all 0.2s ease;
+}
+.server-icon:hover::before {
+  transform: translateY(-50%) scale(1);
+  height: 20px;
+}
+.server-icon.active::before {
+  transform: translateY(-50%) scale(1);
+  height: 40px;
+}
+
+/* Inner-left Channel List Panel */
+.channel-panel {
+  width: 240px;
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+}
+.channel-panel-header {
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  color: var(--header-primary);
+  border-bottom: 1px solid var(--bg-tertiary);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.channel-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+.channel-item {
+  padding: 6px 8px;
+  margin-bottom: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.channel-item:hover {
+  background-color: var(--channel-hover);
+  color: var(--text-normal);
+}
+.channel-item.active {
+  background-color: var(--channel-selected);
+  color: var(--text-normal);
+}
+
+/* Center Chat Area */
+.chat-area {
+  flex: 1;
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+}
+.chat-header {
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--bg-tertiary);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  font-weight: bold;
+  color: var(--header-primary);
+}
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+.chat-input-wrapper {
+  padding: 0 16px 24px 16px;
+}
+.chat-input {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--text-normal);
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+.chat-input:focus {
+  outline: none;
+  background-color: var(--bg-tertiary);
+}
+
+/* Individual Message Bubble */
+.message-bubble {
+  display: flex;
+  gap: 16px;
+  margin-top: 17px;
+  padding: 2px 48px 2px 16px;
+  position: relative;
+  transition: background-color 0.1s ease;
+}
+.message-bubble:hover {
+  background-color: var(--message-hover);
+}
+.message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--brand-color);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.message-avatar:hover {
+  opacity: 0.8;
+}
+.message-content-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.message-sender {
+  font-weight: 500;
+  color: var(--header-primary);
+  margin-right: 8px;
+}
+.message-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.message-text {
+  color: var(--text-normal);
+  line-height: 1.375rem;
+}
+
+/* Right Member List Panel */
+.members-panel {
+  width: 240px;
+  background-color: var(--bg-secondary);
+  padding: 16px 8px;
+}
+.member-category {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-left: 8px;
+}
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.member-item:hover {
+  background-color: var(--channel-hover);
+}
+.member-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--brand-color);
+  position: relative;
+}
+.status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-secondary);
+}
+.status-online {
+  background-color: var(--green-success);
+}
+.member-name {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.member-item:hover .member-name {
+  color: var(--text-normal);
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  /* On mobile, collapse the members panel */
+  .members-panel {
+    display: none;
+  }
+  
+  /* Make channel panel flexible if needed, or overlay it */
+  .channel-panel {
+    width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extremely small screens (phones) */
+  .server-sidebar {
+    width: 60px;
+  }
+  .server-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+  }
+  .channel-panel {
+    display: none; /* In a perfect app, this would be a toggleable drawer */
+  }
+  .chat-input {
+    font-size: 16px; /* Prevents iOS auto-zoom */
+  }
+  .message-bubble {
+    padding-right: 16px;
+  }
+}
