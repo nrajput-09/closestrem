@@ -1,0 +1,21 @@
+# Node
+node_modules/
+dist/
+build/
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+
+# SQLite (if not checking in the local DB)
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
